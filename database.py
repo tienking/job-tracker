@@ -15,9 +15,9 @@ settings_col  = db["settings"]
 async def get_ai_settings():
     doc = await settings_col.find_one({"type": "ai"}, {"_id": 0})
     if not doc:
-        return {"active_model": "gemini-2.0-flash", "available_models": ["gemini-2.0-flash"]}
+        return {"active_model": "gemini-3.6-flash", "available_models": ["gemini-3.6-flash"]}
     return {
-        "active_model": doc.get("active_model", "gemini-2.0-flash"),
+        "active_model": doc.get("active_model", "gemini-3.6-flash"),
         "available_models": doc.get("available_models", []),
     }
 
