@@ -113,8 +113,13 @@ job-tracker/
 MONGODB_URL=mongodb+srv://user:password@cluster.mongodb.net/?retryWrites=true&w=majority
 JWT_SECRET=random_64char_string        # separate from tienmai-space
 GEMINI_API_KEY=your_gemini_api_key     # can reuse tienmai-space's key
+GEMINI_BASE_URL=          # optional relay, e.g. https://gemini-relay.tienmai.workers.dev (see below)
+GEMINI_RELAY_TOKEN=       # shared secret the relay checks (x-relay-token)
 RESUME_DIR=/root/job-tracker/resumes
 ```
+
+**Gemini relay.** Google refuses Gemini calls from the Racknerd VPS IP ("User location is not supported"), so on the VPS all Gemini calls go through the Cloudflare Worker `gemini-relay` (`https://gemini-relay.tienmai.workers.dev`). It forwards `/v1beta/...` to `generativelanguage.googleapis.com` only when the `x-relay-token` header matches its `RELAY_TOKEN` secret; the Gemini key still travels as usual. Leave `GEMINI_BASE_URL` empty to call Google directly (local development).
+
 
 ---
 

@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from google import genai
 from google.genai import types
-from config import GEMINI_API_KEY
+from config import GEMINI_API_KEY, GEMINI_HTTP_OPTIONS
 from database import (
     get_ai_settings, update_ai_settings, save_message, get_chat_history, delete_chat_history,
     get_all_users, get_user, create_user, update_password, delete_user,
@@ -26,7 +26,7 @@ import shutil
 import docx
 import pdfplumber
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+client = genai.Client(api_key=GEMINI_API_KEY, http_options=GEMINI_HTTP_OPTIONS)
 router = APIRouter()
 
 RESUME_DIR = os.getenv("RESUME_DIR", "/root/jobtracker/resumes")
