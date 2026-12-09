@@ -3,6 +3,17 @@ Description=Job Tracker FastAPI App
 After=network.target
 
 [Service]
+# Runs as its own system user, not root: code and venv stay root-owned (read-only for
+# the app), .env is root:jobtracker 640, its only writable directory is /root/job-tracker/resumes (owned by jobtracker).
+User=jobtracker
+Group=jobtracker
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
 Type=simple
 WorkingDirectory=/root/job-tracker
 EnvironmentFile=/root/job-tracker/.env

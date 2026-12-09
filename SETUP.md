@@ -103,6 +103,15 @@ Produces `frontend/dist/` with assets pathed under `/jobtracker/` (via `base` in
 
 ## 6. Systemd Service
 
+The service runs as its own system user `jobtracker` (not root): the code and venv stay root-owned, so the app cannot change them; it can read only its own `.env` and write only `/root/job-tracker/resumes`. One-time setup:
+
+```bash
+useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin jobtracker
+chown root:jobtracker /root/job-tracker/.env && chmod 640 /root/job-tracker/.env
+mkdir -p /root/job-tracker/resumes && chown -R jobtracker:jobtracker /root/job-tracker/resumes && chmod 750 /root/job-tracker/resumes
+chmod 711 /root    # nginx and the app users may pass through /root, not list it
+```
+
 ```bash
 cp deploy/jobtracker.service /etc/systemd/system/jobtracker.service
 systemctl daemon-reload
