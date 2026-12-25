@@ -3,6 +3,7 @@ import JobModal from "./JobModal";
 import JdViewModal from "./JdViewModal";
 import { JtChatBot } from "./JtChat";
 import MultiSelect, { MODE_OPTIONS, STATUS_OPTIONS } from "./MultiSelect";
+import { BASE } from "../../base";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
@@ -73,7 +74,7 @@ export default function TrackerPage({ username, token }) {
 
   useEffect(() => {
     fetch(`/api/jobtracker/jobs/${username}`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => { if (r.status === 401 || r.status === 403) { localStorage.removeItem("jt_token"); window.location.href = "/jobtracker"; return null; } return r.json(); })
+      .then(r => { if (r.status === 401 || r.status === 403) { localStorage.removeItem("jt_token"); window.location.href = BASE; return null; } return r.json(); })
       .then(data => { if (data) setJobs(data.jobs || []); setLoading(false); })
       .catch(() => setLoading(false));
   }, [username, token]);
@@ -171,17 +172,17 @@ export default function TrackerPage({ username, token }) {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             {saving && <span style={{ fontSize: 11, color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>lưu...</span>}
-            <button onClick={() => window.location.href = `/jobtracker/${username}/profile`}
+            <button onClick={() => window.location.href = `${BASE}${username}/profile`}
               style={{ fontSize: 12, color: "var(--text-muted)", background: "none", border: "1px solid var(--border)", borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontFamily: "var(--font-display)" }}>
               Hồ sơ
             </button>
             {username === "admin" && (
-              <button onClick={() => window.location.href = "/jobtracker/admin"}
+              <button onClick={() => window.location.href = `${BASE}admin`}
                 style={{ fontSize: 12, color: "var(--accent)", background: "var(--accent-dim)", border: "1px solid var(--accent-border)", borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontFamily: "var(--font-display)" }}>
                 Admin
               </button>
             )}
-            <button onClick={() => { localStorage.removeItem("jt_token"); window.location.href = "/jobtracker"; }}
+            <button onClick={() => { localStorage.removeItem("jt_token"); window.location.href = BASE; }}
               style={{ fontSize: 12, color: "var(--text-muted)", background: "none", border: "1px solid var(--border)", borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontFamily: "var(--font-display)" }}>
               Sign out
             </button>

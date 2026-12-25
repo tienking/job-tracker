@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BASE } from "../../base";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -22,7 +23,7 @@ export default function LoginPage() {
       if (!res.ok) { setError("Sai username hoặc password."); return; }
       const data = await res.json();
       localStorage.setItem("jt_token", data.access_token);
-      window.location.href = `/jobtracker/${data.username}`;
+      window.location.href = `${BASE}${data.username}`;
     } catch { setError("Không thể kết nối server."); }
     finally { setLoading(false); }
   };

@@ -1,7 +1,7 @@
 # Setup Guide — Deploy job-tracker on the VPS
 
 This project runs alongside **tienmai-space** on the same Hostinger VPS, served at
-`tienmai.space/jobtracker` through the existing Nginx. It has its own backend
+`tienmai.space/projects/job-tracker` through the existing Nginx. It has its own backend
 (port 8001), its own MongoDB cluster, and its own JWT secret.
 
 > Assumes the VPS, domain, SSL, and Nginx for tienmai-space are already set up.
@@ -97,7 +97,7 @@ npm run build
 cd ..
 ```
 
-Produces `frontend/dist/` with assets pathed under `/jobtracker/` (via `base` in vite.config.js).
+Produces `frontend/dist/` with assets pathed under `/projects/job-tracker/` (via `base` in vite.config.js).
 
 ---
 
@@ -129,13 +129,12 @@ Look for `Application startup complete.` The service binds `127.0.0.1:8001`.
 Add the location blocks from `deploy/nginx-snippet.conf` to the **HTTPS server block**
 of `/etc/nginx/sites-available/tienmai`. Key points:
 
-- `location = /jobtracker/admin` → serve `admin.html`
-- `location /jobtracker/` (trailing slash) + `alias /root/job-tracker/frontend/dist/`
-  + `try_files $uri $uri/ /jobtracker/index.html` — serves real JS/CSS, falls back to SPA
+- `location = /projects/job-tracker/admin` → serve `admin.html`
+- `location /projects/job-tracker/` (trailing slash) + `alias /root/job-tracker/frontend/dist/`
+  + `try_files $uri $uri/ /projects/job-tracker/index.html` — serves real JS/CSS, falls back to SPA
 - `location /api/jobtracker/` and `location /api/jtadmin/` → `proxy_pass http://127.0.0.1:8001`
 
-> Important: the old tienmai-space `location /jobtracker` (pointing at the tienmai dist)
-> must be removed — job-tracker now owns this path.
+> The app lived at `/jobtracker` until v1.2.0: keep the redirect from there, for old bookmarks.
 
 ```bash
 nginx -t && systemctl reload nginx
@@ -169,7 +168,7 @@ asyncio.run(seed())
 EOF
 ```
 
-Log in at `tienmai.space/jobtracker` with `admin` / your password, then change it via the
+Log in at `tienmai.space/projects/job-tracker` with `admin` / your password, then change it via the
 Admin → Người dùng tab.
 
 ---
@@ -217,14 +216,14 @@ grep gitlab-runner /etc/sudoers || echo "gitlab-runner ALL=(ALL) NOPASSWD: ALL" 
 ## 10. Verify
 
 ```
-□ tienmai.space/jobtracker            → login page loads (dark theme)
+□ tienmai.space/projects/job-tracker            → login page loads (dark theme)
 □ Login as a normal user              → tracker board loads
 □ 5 wrong passwords in a row          → 6th attempt shows lockout message (429, 5 min)
 □ Add a job, change status, filter, sort, Reset
 □ Profile tab: edit + save; upload resume → AI fills fields
 □ Chatbot: opens, reads JDs + resume, responds in Vietnamese
 □ Login as admin                      → "Admin" button appears in header
-□ tienmai.space/jobtracker/admin      → no second login, dashboard loads
+□ tienmai.space/projects/job-tracker/admin      → no second login, dashboard loads
 □ Users tab: create / change-password / delete
 □ Jobs tab: select user, edit JSON, save
 □ AI Models tab: switch active model

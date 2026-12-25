@@ -2,6 +2,7 @@ import { useState } from "react";
 import UsersTab from "./components/jtadmin/UsersTab";
 import JobsTab from "./components/jtadmin/JobsTab";
 import AITab from "./components/jtadmin/AITab";
+import { BASE } from "./base";
 
 const TABS = [
   { id: "users", label: "👥 Người dùng" },
@@ -66,15 +67,15 @@ export default function JtAdminApp() {
   const auth = getAdminAuth();
 
   // Not logged in → go to the main Job Tracker login
-  if (!auth) { window.location.href = "/jobtracker"; return null; }
+  if (!auth) { window.location.href = BASE; return null; }
 
   // Logged in but not admin → send back to their tracker
   if (auth.notAdmin) {
     const me = JSON.parse(atob(localStorage.getItem("jt_token").split(".")[1])).sub;
-    window.location.href = `/jobtracker/${me}`;
+    window.location.href = `${BASE}${me}`;
     return null;
   }
 
-  const handleLogout = () => { localStorage.removeItem("jt_token"); window.location.href = "/jobtracker"; };
+  const handleLogout = () => { localStorage.removeItem("jt_token"); window.location.href = BASE; };
   return <Dashboard token={auth.token} onLogout={handleLogout} />;
 }

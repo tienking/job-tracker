@@ -1,6 +1,7 @@
 import LoginPage from "./components/jobtracker/LoginPage";
 import TrackerPage from "./components/jobtracker/TrackerPage";
 import JtProfilePage from "./components/jobtracker/JtProfilePage";
+import { BASE } from "./base";
 
 function getTokenData() {
   const token = localStorage.getItem("jt_token");
@@ -13,17 +14,15 @@ function getTokenData() {
 }
 
 export default function JobTrackerApp() {
-  const parts = window.location.pathname.split("/").filter(Boolean);
-  const urlUsername = parts.length >= 2 ? parts[1] : null;
-  const subPage = parts[2] || null;
+  const [urlUsername = null, subPage = null] = window.location.pathname.slice(BASE.length).split("/").filter(Boolean);
   const auth = getTokenData();
 
   if (!urlUsername) {
-    if (auth) { window.location.href = `/jobtracker/${auth.username}`; return null; }
+    if (auth) { window.location.href = `${BASE}${auth.username}`; return null; }
     return <LoginPage />;
   }
-  if (!auth) { window.location.href = "/jobtracker"; return null; }
-  if (auth.username !== urlUsername) { localStorage.removeItem("jt_token"); window.location.href = "/jobtracker"; return null; }
+  if (!auth) { window.location.href = BASE; return null; }
+  if (auth.username !== urlUsername) { localStorage.removeItem("jt_token"); window.location.href = BASE; return null; }
   if (subPage === "profile") return <JtProfilePage username={urlUsername} token={auth.token} />;
   return <TrackerPage username={urlUsername} token={auth.token} />;
 }

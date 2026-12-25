@@ -2,11 +2,11 @@
 
 Private job-application tracking app with AI-powered analysis and advice.
 
-🌐 **Live:** [tienmai.space/jobtracker](https://tienmai.space/jobtracker)
+🌐 **Live:** [tienmai.space/projects/job-tracker](https://tienmai.space/projects/job-tracker)
 
 > Split out of the **tienmai-space** monorepo into a standalone service: own repo, own
 > MongoDB cluster, own JWT secret, backend on port 8001 — served under the same domain
-> at `/jobtracker` via Nginx.
+> at `/projects/job-tracker` via Nginx.
 
 ---
 
@@ -15,7 +15,7 @@ Private job-application tracking app with AI-powered analysis and advice.
 - **Tracker board** — Table view with filters (mode, status, month, year) + search, sortable columns, a Reset button. Row text is colour-coded by status. Filter & sort state persists per user across reloads.
 - **Profile editor** — Name, title, skills, work experience (month/year dropdowns), education. Resume upload with AI auto-fill.
 - **AI Chatbot** — Reads the user's resume + all saved JDs; evaluates job fit honestly (not flattering), calls out gaps, recommends Nên / Không nên / Cân nhắc apply. Vietnamese-first.
-- **JT Admin** (`/jobtracker/admin`) — Accessible only to the `admin` account (no second login — reuses the regular token). Manage users, view/edit any user's jobs, choose the AI model.
+- **JT Admin** (`/projects/job-tracker/admin`) — Accessible only to the `admin` account (no second login — reuses the regular token). Manage users, view/edit any user's jobs, choose the AI model.
 
 UI is in Vietnamese; dark theme with orange accent (matches the tienmai.space portfolio).
 
@@ -69,7 +69,7 @@ job-tracker/
 └── frontend/
     ├── index.html           # Job Tracker app entry
     ├── admin.html           # JT Admin entry
-    ├── vite.config.js       # 2 entries, base "/jobtracker/"
+    ├── vite.config.js       # 2 entries, base "/projects/job-tracker/"
     └── src/
         ├── main.jsx             # Mounts JobTrackerApp
         ├── admin.jsx            # Mounts JtAdminApp

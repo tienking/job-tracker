@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import ResumeViewModal from "./ResumeViewModal";
+import { BASE } from "../../base";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const EXP_YEARS = Array.from({ length: 40 }, (_, i) => new Date().getFullYear() - i);
@@ -135,7 +136,7 @@ export default function JtProfilePage({ username, token }) {
       <div style={{ padding: "20px 24px 0", maxWidth: 720, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <button onClick={() => window.location.href = `/jobtracker/${username}`}
+            <button onClick={() => window.location.href = `${BASE}${username}`}
               style={{ fontSize: 12, color: "var(--text-muted)", background: "none", border: "1px solid var(--border)", borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontFamily: "var(--font-display)" }}>
               ← Quay lại
             </button>
@@ -143,7 +144,7 @@ export default function JtProfilePage({ username, token }) {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ fontSize: 12, color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>{username}</span>
-            <button onClick={() => { localStorage.removeItem("jt_token"); window.location.href = "/jobtracker"; }}
+            <button onClick={() => { localStorage.removeItem("jt_token"); window.location.href = BASE; }}
               style={{ fontSize: 12, color: "var(--text-muted)", background: "none", border: "1px solid var(--border)", borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontFamily: "var(--font-display)" }}>
               Sign out
             </button>

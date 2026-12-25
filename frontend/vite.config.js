@@ -10,7 +10,7 @@ import { resolve } from "path";
 export default defineConfig({
   plugins: [react()],
   define: { __APP_VERSION__: JSON.stringify(version) },
-  base: "/jobtracker/",
+  base: "/projects/job-tracker/",
   server: {
     proxy: {
       "/api": "http://127.0.0.1:8001",
