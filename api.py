@@ -29,6 +29,12 @@ import pdfplumber
 client = genai.Client(api_key=GEMINI_API_KEY, http_options=GEMINI_HTTP_OPTIONS)
 router = APIRouter()
 
+
+@router.get("/api/jobtracker/health")
+def health():
+    """For uptime checks: the process answers. Touches neither the database nor the AI."""
+    return {"status": "ok"}
+
 RESUME_DIR = os.getenv("RESUME_DIR", "/root/jobtracker/resumes")
 os.makedirs(RESUME_DIR, exist_ok=True)
 
