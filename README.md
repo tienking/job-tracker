@@ -31,7 +31,7 @@ UI is in Vietnamese; dark theme with orange accent (matches the tienmai.space po
 | Motor | Async MongoDB driver |
 | MongoDB Atlas | Database `jobtracker` (separate cluster) |
 | google-genai | Gemini AI (resume import, chat) |
-| python-jose | JWT authentication |
+| PyJWT | JWT authentication |
 | bcrypt | Password hashing |
 | pdfplumber / python-docx | Resume + JD text extraction |
 

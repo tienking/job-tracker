@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from jose import JWTError, jwt
+import jwt
 import bcrypt
 from fastapi import HTTPException, Security
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -23,7 +23,7 @@ def verify_jt_token(credentials: HTTPAuthorizationCredentials = Security(securit
         if not username:
             raise HTTPException(status_code=401, detail="Invalid token")
         return username
-    except JWTError:
+    except jwt.PyJWTError:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
 
 # ── JT Admin: reuse the regular jobtracker token, require sub == "admin" ──────
@@ -37,7 +37,7 @@ def verify_jtadmin_token(credentials: HTTPAuthorizationCredentials = Security(se
         if username != "admin":
             raise HTTPException(status_code=403, detail="Access denied")
         return username
-    except JWTError:
+    except jwt.PyJWTError:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
